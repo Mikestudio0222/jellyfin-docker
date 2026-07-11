@@ -1,0 +1,19 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:latest
+    container_name: jellyfin
+    restart: unless-stopped
+    ports:
+      - "8096:8096"
+    environment:
+      - TZ=Asia/Shanghai
+      - JELLYFIN_PublishedServerUrl=http://192.168.0.141:8096
+    volumes:
+      - jellyfin-config:/config
+      - jellyfin-cache:/cache
+      - /Users/mike/Documents/电影:/media/电影:ro
+    # devices section removed - macOS Docker Desktop doesn't support /dev/dri
+
+volumes:
+  jellyfin-config:
+  jellyfin-cache:
